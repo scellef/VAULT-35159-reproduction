@@ -12,7 +12,7 @@
 * A Vault Enterprise license is needed for the Vault Server.  This can be created from a file (`/path/to/vault.hclic`) with the following:
 
 ```
-kubectl create secret generic vault-license --from-literal="vault.chlic=$(cat /path/to/vault.hclic)"
+kubectl create secret generic vault-license --from-literal="vault.hclic=$(cat /path/to/vault.hclic)"
 ```
 
 ## Reproduction
