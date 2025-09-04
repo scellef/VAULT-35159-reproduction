@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: injected-app
+  labels:
+    app: injected-app
+spec:
+  selector:
+    matchLabels:
+      app: injected-app
+  template:
+    metadata:
+      labels:
+        app: injected-app
+      annotations:
+        vault.hashicorp.com/agent-inject: "true"
+        vault.hashicorp.com/agent-inject-status: "true"
+        vault.hashicorp.com/agent-pre-populate: "false"
+        vault.hashicorp.com/role: "vault"
+        vault.hashicorp.com/log-level: "trace"
+        vault.hashicorp.com/role: "vault"
+        vault.hashicorp.com/namespace: "admin"
+        vault.hashicorp.com/agent-cache-enable: "true"
+        vault.hashicorp.com/agent-inject-secret-postgres-creds: "database/creds/postgres"
+        vault.hashicorp.com/template-lease-renewal-threshold: "6"
+    spec:
+      serviceAccount: vault
+      containers:
+      - image: alpine
+        command:
+          - sleep
+          - "3600"
+        imagePullPolicy: IfNotPresent
+        name: injected-app

@@ -1,0 +1,8 @@
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: agent-config
+  namespace: default
+data:
+  config.hcl: |-
+      {"auto_auth":{"method":{"type":"kubernetes","mount_path":"auth/kubernetes","namespace":"admin","config":{"role":"vault","token_path":"/var/run/secrets/kubernetes.io/serviceaccount/token"}},"sink":[{"type":"file","config":{"path":"/home/vault/.vault-token"}}]},"exit_after_auth":false,"pid_file":"/home/vault/.pid","vault":{"address":"http://vault.default.svc:8200"},"template":[{"destination":"/vault/secrets/postgres-creds","contents":"{{ with secret \"database/creds/postgres\" }}{{ range $k, $v := .Data }}{{ $k }}: {{ $v }}\n{{ end }}{{ end }}","left_delimiter":"{{","right_delimiter":"}}"}],"listener":[{"type":"tcp","address":"127.0.0.1:8200","tls_disable":true}],"cache":{"use_auto_auth_token":"true"},"template_config":{"exit_on_retry_failure":true, "lease_renewal_threshold":0.0}}

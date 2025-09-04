@@ -1,0 +1,25 @@
+global:
+  enabled: true
+  tlsDisable: true
+
+injector:
+  enabled: true
+  logLevel: trace
+  image:
+    tag: 1.7.0
+  agentImage:
+    repository: hashicorp/vault
+    tag: latest
+
+server:
+  enabled: true
+  logLevel: trace
+  image:
+    repository: hashicorp/vault-enterprise
+    tag: 1.20.3-ent
+  dev:
+    enabled: true
+    devRootToken: root
+  enterpriseLicense:
+    secretName: vault-license
+    secretKey: vault.hclic

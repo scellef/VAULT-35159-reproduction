@@ -1,0 +1,28 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: postgres
+  labels: 
+    app.kubernetes.io/name: postgres
+spec:
+  containers:
+  - image: postgres
+    name: postgres
+    env:
+    - name: POSTGRES_USER
+      value: root
+    - name: POSTGRES_PASSWORD
+      value: rootpassword
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  labels:
+    app.kubernetes.io/name: postgres
+spec:
+  selector:
+    app.kubernetes.io/name: postgres
+  ports:
+  - name: postgres
+    port: 5432
